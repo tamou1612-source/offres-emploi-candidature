@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offres d'Emploi &amp; Pack Candidature Gagnante</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--primary); color: white; padding: 2.5rem 1rem; text-align: center; }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    header p { opacity: 0.9; max-width: 600px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+    /* Bannière Produit Digital */
+    .product-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    }
+    .product-info { flex: 1 1 300px; }
+    .badge { background: var(--accent); color: #000; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 4px; text-transform: uppercase; }
+    .product-info h2 { font-size: 1.4rem; margin: 0.6rem 0; }
+    .product-info ul { margin-left: 1.2rem; font-size: 0.95rem; color: #e2e8f0; }
+    .product-cta { flex: 0 1 auto; text-align: center; background: rgba(255,255,255,0.08); padding: 1.2rem; border-radius: 8px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* Filtres */
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      background: white;
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    /* Cartes d'offres */
+    .job-list { display: grid; gap: 1rem; }
+    .job-card {
+      background: var(--card);
+      padding: 1.3rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .job-title { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); }
+    .job-meta { font-size: 0.88rem; color: var(--muted); margin: 0.3rem 0; }
+    .job-desc { font-size: 0.95rem; max-width: 620px; }
+    .apply-btn {
+      background: var(--primary);
+      color: white;
+      padding: 0.6rem 1.1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Fenêtre de détail d'offre */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: white;
+      color: var(--text);
+      max-width: 520px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    }
+    .modal-box h3 { color: var(--primary-dark); margin-bottom: 0.4rem; }
+    .modal-box p { margin: 0.6rem 0; font-size: 0.95rem; }
+    .close-btn {
+      margin-top: 1rem;
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Opportunités &amp; Carrières</h1>
+    <p>Les dernières offres d'emploi vérifiées et le guide pratique pour réussir vos candidatures.</p>
+  </header>
+
+  <main class="container">
+    <!-- SECTION PRODUIT DIGITAL -->
+    <section class="product-banner">
+      <div class="product-info">
+        <span class="badge">Guide Pratique PDF</span>
+        <h2>Pack Candidature Gagnante</h2>
+        <ul>
+          <li>CV clair sur 1 page, profils types et exemples concrets</li>
+          <li>10 modèles de lettres de motivation, e-mails et relances</li>
+          <li>Préparation aux entretiens (méthode STAR), concours et plan sur 30 jours</li>
+        </ul>
+      </div>
+      <div class="product-cta">
+        <a href="https://miwdevhk.mychariow.market/prd_2hc7whc3" target="_blank" rel="noopener noreferrer" class="btn">Obtenir le Pack</a>
+      </div>
+    </section>
+
+    <!-- FILTRES OFFRES -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterJobs('all', this)">Toutes les offres</button>
+      <button class="filter-btn" onclick="filterJobs('Emploi', this)">Emplois</button>
+      <button class="filter-btn" onclick="filterJobs('Stage', this)">Stages</button>
+      <button class="filter-btn" onclick="filterJobs('Enquête', this)">Enquêtes / Terrain</button>
+    </div>
+
+    <!-- LISTE DES OFFRES -->
+    <section class="job-list" id="jobList">
+      <article class="job-card" data-category="Emploi">
+        <div>
+          <div class="job-title">Technicien de Maintenance Industrielle (H/F)</div>
+          <div class="job-meta">📍 Parakou • Contrat : CDD / Saisonnier • Date limite : 15 Déc. 2026</div>
+          <p class="job-desc">Recherche d'un profil technique pour le suivi et l'entretien des équipements de production.</p>
+        </div>
+        <button type="button" class="apply-btn"
+          onclick="openJobModal('Technicien de Maintenance Industrielle (H/F)', 'Parakou • Contrat : CDD / Saisonnier • Date limite : 15 Déc. 2026', 'Exemple de démonstration : remplacez ce texte par les missions exactes, le profil demandé et la procédure officielle de candidature.')">
+          Voir l'offre
+        </button>
+      </article>
+
+      <article class="job-card" data-category="Enquête">
+        <div>
+          <div class="job-title">Agents Enquêteurs Terrain (H/F)</div>
+          <div class="job-meta">📍 Bembèrèkè &amp; environs • Mission ponctuelle • Date limite : 10 Déc. 2026</div>
+          <p class="job-desc">Collecte de données sur le terrain auprès des ménages. Maîtrise du français et d'une langue locale exigée.</p>
+        </div>
+        <button type="button" class="apply-btn"
+          onclick="openJobModal('Agents Enquêteurs Terrain (H/F)', 'Bembèrèkè &amp; environs • Mission ponctuelle • Date limite : 10 Déc. 2026', 'Exemple de démonstration : indiquez ici la structure recruteuse vérifiée, les pièces à fournir et le canal officiel de dépôt.')">
+          Voir l'offre
+        </button>
+      </article>
+
+      <article class="job-card" data-category="Stage">
+        <div>
+          <div class="job-title">Stagiaire Commercial / Vente Terrain</div>
+          <div class="job-meta">📍 Parakou • Stage 3 mois • Date limite : 20 Déc. 2026</div>
+          <p class="job-desc">Prospection commerciale, présentation de produits et suivi de la clientèle locale.</p>
+        </div>
+        <button type="button" class="apply-btn"
+          onclick="openJobModal('Stagiaire Commercial / Vente Terrain', 'Parakou • Stage 3 mois • Date limite : 20 Déc. 2026', 'Exemple de démonstration : précisez ici la durée, l\'encadrement, le lieu exact et comment envoyer sa candidature.')">
+          Voir l'offre
+        </button>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="jobModal" onclick="closeOnBackdrop(event)">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <div class="job-meta" id="modalMeta"></div>
+      <p id="modalDetails"></p>
+      <button type="button" class="close-btn" onclick="closeJobModal()">Fermer</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Pack Candidature Gagnante — Outil d'aide à la candidature ; vérifiez toujours les avis officiels avant de postuler.</p>
+  </footer>
+
+  <script>
+    function filterJobs(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.job-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openJobModal(title, meta, details) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMeta').textContent = meta;
+      document.getElementById('modalDetails').textContent = details;
+      document.getElementById('jobModal').classList.add('open');
+    }
+
+    function closeJobModal() {
+      document.getElementById('jobModal').classList.remove('open');
+    }
+
+    function closeOnBackdrop(event) {
+      if (event.target.id === 'jobModal') {
+        closeJobModal();
+      }
+    }
+  </script>
+</body>
+  </html>
+  
